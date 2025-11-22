@@ -1,0 +1,39 @@
+<Window x:Class="PolicyCertificateImporter.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Import certificati polizza" Height="450" Width="700">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Text="Cartella radice" Margin="0,0,8,8" VerticalAlignment="Center"/>
+        <TextBox x:Name="RootFolderTextBox" Grid.Column="1" Margin="0,0,8,8"/>
+        <Button x:Name="BrowseButton" Grid.Column="2" Content="Sfoglia..." Width="100" Margin="0,0,0,8" Click="OnBrowse"/>
+
+        <TextBlock Grid.Row="1" Text="Connection string SQL Server" Margin="0,0,8,8" VerticalAlignment="Center"/>
+        <TextBox x:Name="ConnectionStringTextBox" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,8"/>
+
+        <TextBlock Grid.Row="2" Text="Nome tabella" Margin="0,0,8,8" VerticalAlignment="Center"/>
+        <TextBox x:Name="TableNameTextBox" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,8"/>
+
+        <StackPanel Grid.Row="3" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,8,0,8">
+            <Button x:Name="StartButton" Content="Avvia import" Width="120" Margin="0,0,8,0" Click="OnStart"/>
+            <Button x:Name="CancelButton" Content="Annulla" Width="120" Click="OnCancel" IsEnabled="False"/>
+        </StackPanel>
+
+        <ProgressBar x:Name="Progress" Grid.Row="4" Grid.ColumnSpan="3" Height="22" Minimum="0" Maximum="100" Margin="0,0,0,8"/>
+
+        <TextBox x:Name="LogTextBox" Grid.Row="5" Grid.ColumnSpan="3" Margin="0" IsReadOnly="True" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/>
+    </Grid>
+</Window>
